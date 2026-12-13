@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineMax OTT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial}
+header{padding:18px;background:#111;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold;color:#f5c542}
+nav{padding:12px;background:#191919;display:flex;gap:20px;overflow:auto}
+nav a{color:white;text-decoration:none;white-space:nowrap}
+.hero{padding:55px 22px;background:linear-gradient(90deg,#111,#59400b,#111)}
+.hero h1{font-size:38px;color:#ffcf43}
+button{background:#e9b72f;color:black;border:0;padding:12px 20px;border-radius:8px;font-weight:bold}
+section{padding:18px}
+h2{color:#f5c542}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.movie{background:#202020;border:1px solid #a47c18;border-radius:10px;padding:22px 10px;text-align:center;min-height:110px}
+.plan{border:1px solid #d4a72c;border-radius:12px;padding:18px;text-align:center;background:#171717}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎬 CineMax OTT</div>
+<div>🌐 हिंदी | English</div>
+</header>
+<nav>
+<a href="#">Home</a>
+<a href="#movies">Movies</a>
+<a href="#live">Live TV</a>
+<a href="#series">Web Series</a>
+<a href="#plans">Plans</a>
+</nav>
+<div class="hero">
+<h1>Welcome to CineMax OTT</h1>
+<p>Watch More... Feel More...</p>
+<p>Hindi • English • Hindi Dubbed</p>
+<button onclick="alert('Video service will be connected soon!')">Explore Movies</button>
+</div>
+<section id="movies">
+<h2>🔥 Latest Movies</h2>
+<div class="grid">
+<div class="movie">🎥 Bollywood Movies</div>
+<div class="movie">🎬 Hollywood Movies</div>
+<div class="movie">🌟 Hindi Dubbed</div>
+<div class="movie">🎞️ Punjabi Movies</div>
+</div>
+</section>
+<section id="live">
+<h2>📺 Live TV</h2>
+<div class="grid">
+<div class="movie">📰 Hindi News</div>
+<div class="movie">🌍 English News</div>
+<div class="movie">🎵 Music TV</div>
+<div class="movie">🏏 Sports TV</div>
+</div>
+</section>
+<section id="series">
+<h2>⭐ Web Series & New Videos</h2>
+<div class="grid">
+<div class="movie">New Web Series</div>
+<div class="movie">Latest Trailers</div>
+<div class="movie">English Series</div>
+<div class="movie">Hindi Series</div>
+</div>
+</section>
+<section id="plans">
+<h2>👑 Subscription Plans</h2>
+<div class="grid">
+<div class="plan"><h3>Monthly</h3><h2>30 Days</h2><p>₹99</p><button>Subscribe</button></div>
+<div class="plan"><h3>6 Months</h3><h2>180 Days</h2><p>₹499</p><button>Subscribe</button></div>
+<div class="plan"><h3>Yearly</h3><h2>365 Days</h2><p>₹899</p><button>Subscribe</button></div>
+</div>
+</section>
+<footer>© 2026 CineMax OTT | All Rights Reserved</footer>
+</body>
+</html>
