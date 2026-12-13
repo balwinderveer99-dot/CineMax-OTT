@@ -78,3 +78,37 @@ footer{text-align:center;padding:25px;color:#aaa}
 <footer>© 2026 CineMax OTT | All Rights Reserved</footer>
 </body>
 </html>
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+  const firebaseConfig = {// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBJOxd54IVmg3CbatN_Mi49MA1oRukaQ60",
+  authDomain: "cinemax-ott.firebaseapp.com",
+  projectId: "cinemax-ott",
+  storageBucket: "cinemax-ott.firebasestorage.app",
+  messagingSenderId: "401556418449",
+  appId: "1:401556418449:web:3c350a891956b682b97430",
+  measurementId: "G-W9X3M81Y2V"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+    // यहाँ अपना Firebase Config डालना है
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  console.log("CineMax OTT Firebase Connected");
+</script>
