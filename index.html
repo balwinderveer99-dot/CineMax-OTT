@@ -28,6 +28,7 @@ footer{text-align:center;padding:25px;color:#aaa}
   <input id="email" type="email" placeholder="Email">
   <input id="password" type="password" placeholder="Password">
   <button id="loginBtn">Login</button>
+    <button id="adminLoginBtn">Admin Login</button>
   <button id="signupBtn">Sign Up</button>
   <p id="authMessage"></p>
 </div>
@@ -86,19 +87,19 @@ footer{text-align:center;padding:25px;color:#aaa}
 <footer>© 2026 CineMax OTT | All Rights Reserved</footer>
   <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
 import {
   getAuth,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-const firebaseConfig = {// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+import {
+  getFirestore,
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-// Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyBJOxd54IVmg3CbatN_Mi49MA1oRukaQ60",
@@ -110,15 +111,11 @@ const firebaseConfig = {
   measurementId: "G-W9X3M81Y2V"
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-};
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
+const db = getFirestore(app);
 document.getElementById("loginBtn").onclick = async () => {
+  
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
   try {
@@ -128,7 +125,29 @@ document.getElementById("loginBtn").onclick = async () => {
     document.getElementById("authMessage").textContent = error.message;
   }
 };
+document.getElementById("adminLoginBtn").onclick = async () => {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
 
+  try {
+    const result = await signInWithEmailAndPassword(auth, email, password);
+    const adminDoc = await getDoc(doc(db, "users", "ADMIN_USER_ID"));
+
+    if (
+      adminDoc.exists() &&
+      adminDoc.data().uid === result.user.uid &&
+      adminDoc.data().role === "admin"
+    ) {
+      document.getElementById("authMessage").textContent =
+        "Admin Login Successful!";
+    } else {
+      document.getElementById("authMessage").textContent =
+        "Access Denied: You are not an admin.";
+    }
+  } catch (error) {
+    document.getElementById("authMessage").textContent = error.message;
+  }
+};
 document.getElementById("signupBtn").onclick = async () => {
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
